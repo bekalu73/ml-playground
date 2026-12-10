@@ -70,16 +70,12 @@ This is a matrix with 2 rows and 3 columns.
 A **tensor** is a general term for a multidimensional array. Scalars,
 vectors, and matrices are special cases of tensors.
 
-Object Dimensions Example shape
-
----
-
-Scalar 0D `()`
-Vector 1D `(3,)`
-Matrix 2D `(2, 3)`
-3D tensor 3D `(2, 3, 4)`
-
----
+| Object    | Dimensions | Example shape |
+| --------- | ---------: | ------------: |
+| Scalar    |         0D |          `()` |
+| Vector    |         1D |        `(3,)` |
+| Matrix    |         2D |      `(2, 3)` |
+| 3D tensor |         3D |   `(2, 3, 4)` |
 
 ## 3. Vector operations
 
@@ -88,15 +84,17 @@ Matrix 2D `(2, 3)`
 Scalar-vector multiplication means multiplying every component of a
 vector by the same scalar.
 
-For scalar (c) and vector (u):
+For scalar $c$ and vector $u$:
 
-\[ cu = (cu_1, cu_2, `\ldots`{=tex}, cu_n) \]
+$$
+cu = (cu_1, cu_2, \ldots, cu_n)
+$$
 
 Example:
 
-\[
+$$
 2[2,4,5] = [4,8,10]
-\]
+$$
 
 ```python
 u = np.array([2, 4, 5, 6])
@@ -115,7 +113,9 @@ it; a negative scalar also reverses its direction.
 Two vectors can be added when they have the same shape. Add
 corresponding components:
 
-\[ u + v = (u_1+v_1, u_2+v_2, `\ldots`{=tex}, u_n+v_n) \]
+$$
+u + v = (u_1+v_1, u_2+v_2, \ldots, u_n+v_n)
+$$
 
 ```python
 u = np.array([2, 4, 5, 6])
@@ -129,7 +129,9 @@ print(u + v)
 
 Subtract corresponding components:
 
-\[ u-v=(u_1-v_1, u_2-v_2, `\ldots`{=tex}, u_n-v_n) \]
+$$
+u-v=(u_1-v_1, u_2-v_2, \ldots, u_n-v_n)
+$$
 
 ```python
 print(u - v)
@@ -222,7 +224,7 @@ Here:
 - \(x\) is the input feature vector.
 - \(w\) is the weight vector learned by the model.
 - \(b\) is the bias.
-- (`\hat{y}`{=tex}) is the prediction.
+- $\hat{y}$ is the prediction.
 
 ```python
 features = np.array([2.0, 3.0, 5.0])
@@ -238,7 +240,9 @@ print(prediction)
 
 The dot product is also related to the angle between two vectors:
 
-\[ u `\cdot `{=tex}v = \|u\|\_2\|v\|\_2`\cos`{=tex}(`\theta`{=tex}) \]
+$$
+u \cdot v = \|u\|_2\|v\|_2\cos(\theta)
+$$
 
 - Positive dot product: the angle is less than 90°.
 - Zero dot product: the vectors are perpendicular (orthogonal).
@@ -249,8 +253,10 @@ similarity.
 
 ### Cosine similarity
 
-\[ `\text{cosine\_similarity}`{=tex}(u,v) =
-`\frac{u\cdot v}{\|u\|_2\|v\|_2}`{=tex} \]
+$$
+\text{cosine\_similarity}(u,v) =
+\frac{u\cdot v}{\|u\|_2\|v\|_2}
+$$
 
 ```python
 u = np.array([1, 0])
@@ -273,7 +279,9 @@ print(cosine_similarity)
 Matrices can be added when they have the same shape. Add corresponding
 elements.
 
-\[ A+B = \[a\_{ij}+b\_{ij}\] \]
+$$
+A+B = [a_{ij}+b_{ij}]
+$$
 
 ```python
 A = np.array([
@@ -303,36 +311,30 @@ print(2 * A)
 
 ### 5.3 Matrix-vector multiplication
 
-A matrix (A) with shape ((m,n)) can multiply a vector (x) with shape
-((n,)). The result has shape ((m,)).
+A matrix $A$ with shape $(m,n)$ can multiply a vector $x$ with shape
+$(n,)$. The result has shape $(m,)$.
 
-\[ A\_{m`\times `{=tex}n}x\_{n} = y_m \]
+$$
+A_{m\times n}x_n = y_m
+$$
 
 Example:
 
-\[
-
-```{=tex}
+$$
 \begin{bmatrix}
-1&2\\
-3&4
+1 & 2 \\
+3 & 4
 \end{bmatrix}
 \begin{bmatrix}
-5\\
+5 \\
 6
 \end{bmatrix}
-```
-
 =
-
-```{=tex}
 \begin{bmatrix}
-17\\
+17 \\
 39
 \end{bmatrix}
-```
-
-\]
+$$
 
 ```python
 A = np.array([
@@ -354,10 +356,11 @@ vector.
 Matrix multiplication combines rows of the first matrix with columns of
 the second matrix.
 
-If (A) has shape ((m,n)), and (B) has shape ((n,p)), then:
+If $A$ has shape $(m,n)$ and $B$ has shape $(n,p)$, then:
 
-\[ A\_{m`\times `{=tex}n}B\_{n`\times `{=tex}p}=C\_{m`\times `{=tex}p}
-\]
+$$
+A_{m\times n}B_{n\times p}=C_{m\times p}
+$$
 
 The **inner dimensions must match**. The output uses the outer
 dimensions.
@@ -409,7 +412,7 @@ print(A @ B)  # Matrix multiplication
 
 ### 5.5 Transpose
 
-The transpose switches rows and columns. It is written as (A\^T).
+The transpose switches rows and columns. It is written as $A^T$.
 
 ```python
 A = np.array([
@@ -450,21 +453,20 @@ eigenvalues, and matrix inverses.
 An **identity matrix** is a square matrix with ones on the main diagonal
 and zeros everywhere else.
 
-\[ I_3 =
-
-```{=tex}
+$$
+I_3 =
 \begin{bmatrix}
-1&0&0\\
-0&1&0\\
-0&0&1
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1
 \end{bmatrix}
-```
-
-\]
+$$
 
 It behaves like the number 1 in matrix multiplication:
 
-\[ AI = IA = A \]
+$$
+AI = IA = A
+$$
 
 ```python
 I = np.eye(3)
@@ -511,7 +513,9 @@ print(Z)
 
 A matrix is symmetric if it equals its transpose:
 
-\[ A=A\^T \]
+$$
+A=A^T
+$$
 
 ```python
 A = np.array([
@@ -533,31 +537,28 @@ invertible.
 
 For a 2×2 matrix:
 
-\[ A =
-
-```{=tex}
+$$
+A =
 \begin{bmatrix}
-a&b\\
-c&d
+a & b \\
+c & d
 \end{bmatrix}
-```
+$$
 
-\]
-
-\[ `\det`{=tex}(A)=ad-bc \]
+$$
+\det(A)=ad-bc
+$$
 
 Example:
 
-\[ `\det`{=tex}
-
-```{=tex}
+$$
+\det
 \begin{bmatrix}
-1&2\\
-3&4
+1 & 2 \\
+3 & 4
 \end{bmatrix}
-```
-
-=1(4)-2(3)=-2 \]
+= 1(4)-2(3)=-2
+$$
 
 ```python
 A = np.array([
@@ -586,10 +587,12 @@ tolerances.
 
 ## 8. Inverse matrix
 
-The inverse of a square matrix (A), written (A\^{-1}), is a matrix that
+The inverse of a square matrix $A$, written $A^{-1}$, is a matrix that
 satisfies:
 
-\[ AA^{-1}=A^{-1}A=I \]
+$$
+AA^{-1}=A^{-1}A=I
+$$
 
 It is analogous to the reciprocal of a non-zero number.
 
@@ -598,27 +601,21 @@ A matrix has an inverse only if it is square and non-singular
 
 For a 2×2 matrix:
 
-\[ A =
-
-```{=tex}
+$$
+A =
 \begin{bmatrix}
-a&b\\
-c&d
+a & b \\
+c & d
 \end{bmatrix}
-```
+$$
 
-\]
-
-\[ A\^{-1} = `\frac{1}{ad-bc}`{=tex}
-
-```{=tex}
+$$
+A^{-1} = \frac{1}{ad-bc}
 \begin{bmatrix}
-d&-b\\
--c&a
+d & -b \\
+-c & a
 \end{bmatrix}
-```
-
-\]
+$$
 
 This formula is useful for understanding the concept. In practical
 numerical computing, use NumPy's linear algebra routines rather than
@@ -669,7 +666,7 @@ x = np.linalg.solve(A, b)
 print(x)
 ```
 
-This solves (Ax=b) directly and is generally more numerically
+This solves $Ax=b$ directly and is generally more numerically
 appropriate than computing `np.linalg.inv(A) @ b`.
 
 ---
@@ -679,17 +676,19 @@ appropriate than computing `np.linalg.inv(A) @ b`.
 Eigenvalues and eigenvectors describe special directions of a square
 matrix transformation.
 
-An eigenvector (v) is a **non-zero** vector whose direction does not
-change when multiplied by a matrix (A). Its magnitude may change or its
+An eigenvector $v$ is a **non-zero** vector whose direction does not
+change when multiplied by a matrix $A$. Its magnitude may change or its
 direction may reverse.
 
-\[ Av=`\lambda `{=tex}v \]
+$$
+Av=\lambda v
+$$
 
 Where:
 
 - \(A\) is a square matrix.
 - \(v\) is an eigenvector.
-- (`\lambda`{=tex}) is the corresponding eigenvalue.
+- $\lambda$ is the corresponding eigenvalue.
 
 ### Simple example
 
@@ -749,24 +748,11 @@ advanced matrix concepts.
 
 ---
 
-Source Main topics What to understand
-
----
-
-Part 9 Scalar-vector How to scale and
-multiplication, vector combine vectors
-addition
-
-Part 10 Dot product, matrix-vector How weighted sums and
-multiplication, matrix operations work
-matrix-matrix  
- multiplication
-
-Part 11 Identity matrix, inverse, How to reason about
-eigenvalues/eigenvectors, matrix properties and
-determinants transformations
-
----
+| Source  | Main topics                                                             | What to understand                                        |
+| ------- | ----------------------------------------------------------------------- | --------------------------------------------------------- |
+| Part 9  | Scalar-vector multiplication, vector addition                           | How to scale and combine vectors                          |
+| Part 10 | Dot product, matrix-vector multiplication, matrix-matrix multiplication | How weighted sums and matrix operations work              |
+| Part 11 | Identity matrix, inverse, eigenvalues/eigenvectors, determinants        | How to reason about matrix properties and transformations |
 
 ### Recommended learning order
 
@@ -783,30 +769,26 @@ determinants transformations
 
 ## 11. NumPy linear algebra cheat sheet
 
-Task NumPy
-
----
-
-Create an array `np.array([...])`
-Create a zero matrix `np.zeros((rows, cols))`
-Create an identity matrix `np.eye(n)`
-Get shape `A.shape`
-Add arrays `A + B`
-Subtract arrays `A - B`
-Scalar multiplication `3 * A`
-Element-wise multiplication `A * B`
-Dot product `np.dot(u, v)`
-Matrix multiplication `A @ B`
-Transpose `A.T`
-Vector magnitude `np.linalg.norm(u)`
-Determinant `np.linalg.det(A)`
-Matrix inverse `np.linalg.inv(A)`
-Solve (Ax=b) `np.linalg.solve(A, b)`
-Eigenvalues/eigenvectors `np.linalg.eig(A)`
-Symmetric eigenproblem `np.linalg.eigh(A)`
-Matrix rank `np.linalg.matrix_rank(A)`
-
----
+| Task                        | NumPy                      |
+| --------------------------- | -------------------------- |
+| Create an array             | `np.array([...])`          |
+| Create a zero matrix        | `np.zeros((rows, cols))`   |
+| Create an identity matrix   | `np.eye(n)`                |
+| Get shape                   | `A.shape`                  |
+| Add arrays                  | `A + B`                    |
+| Subtract arrays             | `A - B`                    |
+| Scalar multiplication       | `3 * A`                    |
+| Element-wise multiplication | `A * B`                    |
+| Dot product                 | `np.dot(u, v)`             |
+| Matrix multiplication       | `A @ B`                    |
+| Transpose                   | `A.T`                      |
+| Vector magnitude            | `np.linalg.norm(u)`        |
+| Determinant                 | `np.linalg.det(A)`         |
+| Matrix inverse              | `np.linalg.inv(A)`         |
+| Solve $Ax=b$                | `np.linalg.solve(A, b)`    |
+| Eigenvalues/eigenvectors    | `np.linalg.eig(A)`         |
+| Symmetric eigenproblem      | `np.linalg.eigh(A)`        |
+| Matrix rank                 | `np.linalg.matrix_rank(A)` |
 
 ## 12. Common mistakes to avoid
 
@@ -899,7 +881,7 @@ A = np.array([
 ```
 
 Inspect the eigenvalues and eigenvectors. Verify the relationship
-(Av=`\lambda `{=tex}v) for one eigenpair.
+$Av=\lambda v$ for one eigenpair.
 
 ---
 
