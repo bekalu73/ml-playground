@@ -1,15 +1,19 @@
 # ML Playground
 
-A personal learning workspace for building machine learning foundations—combining hands-on Python data science notebooks, quick-reference cheat sheets, and study notes aligned with [ML Zoomcamp](https://github.com/DataTalksClub/machine-learning-zoomcamp).
+A personal learning workspace for building machine learning foundations, combining hands-on Python data science notebooks, quick-reference cheat sheets, and study notes aligned with [ML Zoomcamp](https://github.com/DataTalksClub/machine-learning-zoomcamp).
 
 ---
 
-## About
+## About & My Story
 
-This repository is an evolving collection of notes, exercises, and experiments as I progress from Python data tooling to core machine learning concepts and projects:
+Before diving into machine learning, I spent my time building full-stack web applications as a **MERN stack developer** (MongoDB, Express, React, Node.js). In web development, almost everything runs on explicit rules: you design the schema, write the API endpoints, handle state, and define every edge case by hand.
 
-- **`00-python-data-foundations/`** — Hands-on Jupyter notebooks, exercises, and cheat sheets for core Python data libraries (NumPy, Pandas, Matplotlib, Seaborn, scikit-learn) and virtual environments (`venv`).
-- **`01-intro/`** — Study notes covering foundational ML concepts, workflows (CRISP-DM), model selection, and supporting math such as linear algebra.
+Over time, I became curious about the other side of software: systems that do not just follow hard-coded rules, but learn patterns directly from data. Instead of jumping straight into complex models, I decided to learn machine learning the same way I learned full-stack engineering: from the ground up, by coding, experimenting, and writing things down in plain language.
+
+This repository is my public notebook for that transition:
+
+- **`00-python-data-foundations/`**: Hands-on Jupyter notebooks, exercises, and cheat sheets for core Python data libraries (NumPy, Pandas, Matplotlib, Seaborn, scikit-learn) and virtual environments (`venv`).
+- **`01-intro/`**: Study notes covering foundational ML concepts, workflows (CRISP-DM), model selection, and supporting math such as linear algebra.
 
 *(New modules, notebooks, and projects will be added here over time.)*
 
